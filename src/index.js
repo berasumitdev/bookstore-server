@@ -4,11 +4,12 @@ import authRoutes from './routes/authRoutes.js';
 import bookRoutes from './routes/bookRoutes.js';
 import cors from 'cors'
 import { connectDb } from './lib/db.js';
-
+import job from './lib/corn.js';
 const app = express();
 const PORT=process.env.PORT||3000;
 connectDb();
 
+job.start();
 app.use(express.json())
 app.use(cors());
 
