@@ -16,6 +16,10 @@ app.use(cors());
 app.use("/api/auth",authRoutes);
 app.use('/api/books',bookRoutes);
 
+app.get("/api/health", (req, res) => {
+  res.status(200).send("Server is healthy");
+});
+
 app.listen(PORT,()=>{
     console.log(`Server is running on port http://localhost:${PORT}`);
 })

@@ -1,9 +1,15 @@
 import cron from "cron";
 import https from "https";
 
-const job = new cron.CronJob("*/14 * * * *", function () {
+const job = new cron.CronJob("* * * * *", function () {
+   const url = process.env.API_URL;
+
+  if (!url) {
+    console.error("API_URL not set in environment variables.");
+    return;
+  }
   https
-    .get(process.env.API_URL, (res) => {
+    .get(url, (res) => {
       if (res.statusCode === 200)
         console.log("GET request sent successfully");
       else console.log("GET request failed", res.statusCode);
